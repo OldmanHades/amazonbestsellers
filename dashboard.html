@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon Bestselling Books Dashboard</title>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Amazon bestselling books dataset</p>
+      <h1>Book trends dashboard</h1>
+    </div>
+    <div class="source-pill">500 books</div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Dashboard filters">
+      <label>
+        Category
+        <select id="categoryFilter"></select>
+      </label>
+      <label>
+        Format
+        <select id="formatFilter"></select>
+      </label>
+      <label>
+        Metric
+        <select id="metricSelect">
+          <option value="count">Bestseller count</option>
+          <option value="avgRating">Average rating</option>
+          <option value="avgWeeks">Average weeks on list</option>
+          <option value="avgReviews">Average reviews</option>
+          <option value="avgPrice">Average price</option>
+        </select>
+      </label>
+      <label>
+        Min year
+        <input id="minYear" type="number" inputmode="numeric">
+      </label>
+      <label>
+        Max year
+        <input id="maxYear" type="number" inputmode="numeric">
+      </label>
+      <label class="search-label">
+        Search title, author, publisher, sub-genre
+        <input id="searchBox" type="search" placeholder="Search the books">
+      </label>
+    </section>
+
+    <section class="kpis" aria-label="Key metrics">
+      <article class="kpi">
+        <span>Total books</span>
+        <strong id="kpiBooks">-</strong>
+      </article>
+      <article class="kpi">
+        <span>Publication peak</span>
+        <strong id="kpiPeakYear">-</strong>
+      </article>
+      <article class="kpi">
+        <span>Median weeks</span>
+        <strong id="kpiMedianWeeks">-</strong>
+      </article>
+      <article class="kpi">
+        <span>Avg rating</span>
+        <strong id="kpiRating">-</strong>
+      </article>
+      <article class="kpi">
+        <span>Correlation: year vs count</span>
+        <strong id="kpiCorrelation">-</strong>
+      </article>
+    </section>
+
+    <section class="findings">
+      <div>
+        <h2>What stands out</h2>
+        <p id="findingLead"></p>
+      </div>
+      <ul id="findingList"></ul>
+    </section>
+
+    <section class="grid">
+      <article class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h2>Publication year trend</h2>
+            <p id="yearChartSubtitle">Books by publication year</p>
+          </div>
+        </div>
+        <div id="yearChart" class="chart tall"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Category mix</h2>
+        <div id="categoryChart" class="chart"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Format mix</h2>
+        <div id="formatChart" class="chart"></div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h2>Release year vs staying power</h2>
+            <p>Each point is a book. Older books with long runs are easy to spot.</p>
+          </div>
+        </div>
+        <div id="scatterChart" class="chart tall"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Top sub-genres</h2>
+        <div id="subgenreChart" class="chart"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Top publishers</h2>
+        <div id="publisherChart" class="chart"></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Explore books</h2>
+          <p>Sorted by current rank. Use filters above to narrow the list.</p>
+        </div>
+        <button id="resetButton" type="button">Reset filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Sub-Genre</th>
+              <th>Year</th>
+              <th>Rating</th>
+              <th>Reviews</th>
+              <th>Weeks</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody id="bookTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>
